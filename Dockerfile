@@ -306,7 +306,7 @@ RUN python3 -m pm.build_env --source /opt/hermes --python /usr/local/bin/python3
     --out /opt/hermes/.venv --no-install-project --sealed --record-selection \
     --extra all --extra messaging --extra otlp --extra anthropic --extra bedrock \
     --extra azure-identity --extra matrix --extra matrix-e2ee --extra google-chat \
-    --extra fal --extra documents
+    --extra fal --extra documents --extra exa --extra firecrawl --extra parallel-web --extra ddgs --extra edge-tts --extra piper --extra modal --extra daytona --extra vercel --extra keychain --extra tts-premium --extra voice --extra doc-extract --extra documents-pdf --extra trace-upload --extra teams --extra mistral --extra vertex --extra feishu --extra google --extra youtube --extra web --extra silk --extra computer-use
 
 # Icons render on the runtime environment: Pillow and resvg-py are core
 # dependencies. A stage of its own so the frontend stage keeps building its
@@ -555,7 +555,6 @@ RUN mkdir -p /opt/data && chmod 0644 /opt/hermes/tools/facts.json && \
     find /opt/hermes/uv-cache ! -type l -perm -0002 -exec chmod o-w {} +
 # Build helpers use system Python above; TUI gateway children need the sealed runtime.
 ENV HERMES_PYTHON=/opt/hermes/.venv/bin/python
-VOLUME [ "/opt/data" ]
 
 # The image ENTRYPOINT is a tiny dispatcher rather than `/init` directly.
 # When the image really owns PID 1 (normal Docker / Podman), the dispatcher
